@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="Something wonderful is on its way. Stay tuned.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <title>Coming Soon</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #10101b;
+      color: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --accent: #c5ff76;
+      --accent-rgb: 197, 255, 118;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 115%, rgba(var(--accent-rgb), .12), transparent 54%),
+        #10101b;
+      transition: background-color .5s ease;
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 2rem 1.25rem;
+    }
+
+    .scene::before,
+    .scene::after {
+      position: absolute;
+      z-index: -1;
+      width: min(60vw, 660px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .055);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .scene::before { transform: scale(.72); }
+    .scene::after { transform: scale(1.05); }
+
+    .glow {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      width: min(58vw, 620px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb), .13), transparent 68%);
+      transform: translate(-50%, -50%);
+      transition: background .5s ease;
+      pointer-events: none;
+    }
+
+    .content {
+      width: min(100%, 980px);
+      text-align: center;
+      animation: arrive .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      margin: 0 0 1.2rem;
+      color: rgba(255, 255, 255, .67);
+      font-size: .73rem;
+      font-weight: 650;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: .48rem;
+      height: .48rem;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), .85);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(4rem, 13.2vw, 10.5rem);
+      font-weight: 850;
+      letter-spacing: -.085em;
+      line-height: .84;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--accent);
+      text-shadow: 0 0 55px rgba(var(--accent-rgb), .16);
+      transition: color .5s ease, text-shadow .5s ease;
+    }
+
+    .message {
+      max-width: 32rem;
+      margin: 1.7rem auto 0;
+      color: rgba(255, 255, 255, .65);
+      font-size: clamp(.98rem, 2vw, 1.12rem);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    button {
+      min-height: 3rem;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 999px;
+      padding: .8rem 1.25rem;
+      color: white;
+      background: rgba(255, 255, 255, .06);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .12); }
+    button:active { transform: scale(.97); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .magic-button {
+      border-color: var(--accent);
+      color: #10101b;
+      background: var(--accent);
+    }
+
+    .magic-button:hover { background: var(--accent); filter: brightness(1.08); }
+
+    .footer {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1.2rem;
+      left: 1.5rem;
+      color: rgba(255, 255, 255, .36);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .spark {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(var(--accent-rgb), .8);
+      pointer-events: none;
+      animation: burst 850ms ease-out forwards;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      50% { opacity: .48; transform: scale(.75); }
+    }
+    @keyframes burst {
+      to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(220deg) scale(.2); }
+    }
+
+    @media (max-width: 520px) {
+      .scene { padding: 1.5rem 1rem 4rem; }
+      .scene::before, .scene::after { width: 110vw; }
+      .glow { width: 95vw; }
+      h1 { font-size: clamp(3.55rem, 18vw, 6rem); }
+      .eyebrow { font-size: .65rem; }
+      .message { max-width: 21rem; margin-top: 1.35rem; }
+      .actions { gap: .65rem; margin-top: 1.6rem; }
+      button { min-height: 2.85rem; padding: .72rem 1rem; font-size: .84rem; }
+      .footer { bottom: .8rem; font-size: .64rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="glow" aria-hidden="true"></div>
+    <section class="content" aria-labelledby="headline">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Something is in the works</p>
+      <h1 id="headline">COMING <span>SOON</span></h1>
+      <p class="message">A little patience. A lot of excitement. Something wonderful is on its way.</p>
+      <div class="actions">
+        <button class="magic-button" id="magic" type="button">Make a little magic ✦</button>
+        <button id="vibe" type="button" aria-label="Change the page colors">Change the vibe</button>
+      </div>
+    </section>
+    <p class="footer">Good things take time</p>
+  </main>
+  <script>
+    const scene = document.querySelector("#scene");
+    const magicButton = document.querySelector("#magic");
+    const vibeButton = document.querySelector("#vibe");
+    const palettes = [
+      { color: "#c5ff76", rgb: "197, 255, 118" },
+      { color: "#8be9ff", rgb: "139, 233, 255" },
+      { color: "#ff9bd2", rgb: "255, 155, 210" },
+      { color: "#c3a6ff", rgb: "195, 166, 255" }
+    ];
+    let paletteIndex = 0;
+
+    vibeButton.addEventListener("click", () => {
+      paletteIndex = (paletteIndex + 1) % palettes.length;
+      const palette = palettes[paletteIndex];
+      document.documentElement.style.setProperty("--accent", palette.color);
+      document.documentElement.style.setProperty("--accent-rgb", palette.rgb);
+    });
+
+    magicButton.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        vibeButton.click();
+        return;
+      }
+
+      for (let i = 0; i < 22; i += 1) {
+        const spark = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 22;
+        const distance = 70 + Math.random() * 145;
+        spark.className = "spark";
+        spark.setAttribute("aria-hidden", "true");
+        spark.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
+        scene.append(spark);
+        spark.addEventListener("animationend", () => spark.remove(), { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
