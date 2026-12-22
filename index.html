@@ -61,14 +61,15 @@
     .glow {
       position: absolute;
       z-index: -1;
-      top: 50%;
-      left: 50%;
+      top: var(--pointer-y, 50%);
+      left: var(--pointer-x, 50%);
       width: min(58vw, 620px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), .13), transparent 68%);
+      background: radial-gradient(circle, rgba(var(--accent-rgb), .2), transparent 68%);
       transform: translate(-50%, -50%);
-      transition: background .5s ease;
+      transition: background .5s ease, opacity .3s ease;
+      opacity: .7;
       pointer-events: none;
     }
 
@@ -76,6 +77,8 @@
       width: min(100%, 980px);
       text-align: center;
       animation: arrive .9s cubic-bezier(.2, .8, .2, 1) both;
+      transform: translate3d(var(--shift-x, 0), var(--shift-y, 0), 0);
+      transition: transform .18s ease-out;
     }
 
     .eyebrow {
@@ -149,14 +152,6 @@
     button:active { transform: scale(.97); }
     button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
-    .magic-button {
-      border-color: var(--accent);
-      color: #10101b;
-      background: var(--accent);
-    }
-
-    .magic-button:hover { background: var(--accent); filter: brightness(1.08); }
-
     .footer {
       position: absolute;
       right: 1.5rem;
@@ -169,31 +164,13 @@
       text-transform: uppercase;
     }
 
-    .spark {
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      left: 50%;
-      width: 7px;
-      height: 7px;
-      border-radius: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(var(--accent-rgb), .8);
-      pointer-events: none;
-      animation: burst 850ms ease-out forwards;
-    }
-
     @keyframes arrive {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @keyframes pulse {
       50% { opacity: .48; transform: scale(.75); }
     }
-    @keyframes burst {
-      to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(220deg) scale(.2); }
-    }
-
     @media (max-width: 520px) {
       .scene { padding: 1.5rem 1rem 4rem; }
       .scene::before, .scene::after { width: 110vw; }
@@ -224,7 +201,6 @@
       <h1 id="headline">COMING <span>SOON</span></h1>
       <p class="message">A little patience. A lot of excitement. Something wonderful is on its way.</p>
       <div class="actions">
-        <button class="magic-button" id="magic" type="button">Make a little magic ✦</button>
         <button id="vibe" type="button" aria-label="Change the page colors">Change the vibe</button>
       </div>
     </section>
@@ -232,7 +208,6 @@
   </main>
   <script>
     const scene = document.querySelector("#scene");
-    const magicButton = document.querySelector("#magic");
     const vibeButton = document.querySelector("#vibe");
     const palettes = [
       { color: "#c5ff76", rgb: "197, 255, 118" },
@@ -249,24 +224,23 @@
       document.documentElement.style.setProperty("--accent-rgb", palette.rgb);
     });
 
-    magicButton.addEventListener("click", () => {
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion) {
-        vibeButton.click();
-        return;
-      }
+    scene.addEventListener("pointermove", (event) => {
+      const bounds = scene.getBoundingClientRect();
+      const x = event.clientX - bounds.left;
+      const y = event.clientY - bounds.top;
+      const xOffset = x / bounds.width - .5;
+      const yOffset = y / bounds.height - .5;
+      scene.style.setProperty("--pointer-x", `${x}px`);
+      scene.style.setProperty("--pointer-y", `${y}px`);
+      scene.style.setProperty("--shift-x", `${xOffset * 8}px`);
+      scene.style.setProperty("--shift-y", `${yOffset * 8}px`);
+    });
 
-      for (let i = 0; i < 22; i += 1) {
-        const spark = document.createElement("span");
-        const angle = (Math.PI * 2 * i) / 22;
-        const distance = 70 + Math.random() * 145;
-        spark.className = "spark";
-        spark.setAttribute("aria-hidden", "true");
-        spark.style.setProperty("--x", `${Math.cos(angle) * distance}px`);
-        spark.style.setProperty("--y", `${Math.sin(angle) * distance}px`);
-        scene.append(spark);
-        spark.addEventListener("animationend", () => spark.remove(), { once: true });
-      }
+    scene.addEventListener("pointerleave", () => {
+      scene.style.removeProperty("--pointer-x");
+      scene.style.removeProperty("--pointer-y");
+      scene.style.removeProperty("--shift-x");
+      scene.style.removeProperty("--shift-y");
     });
   </script>
 </body>
