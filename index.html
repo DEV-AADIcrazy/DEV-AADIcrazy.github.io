@@ -3,188 +3,531 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10101b">
-  <meta name="description" content="Something wonderful is on its way. Stay tuned.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="Fresh ideas, good stories, and curious little discoveries from every corner of life.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c95d43'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='62' fill='white' font-family='Arial'%3Ec%3C/text%3E%3C/svg%3E">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3404782902510105"
      crossorigin="anonymous"></script>
-  <title>Coming Soon</title>
+  <title>The Curious Edit — Stories for a curious life</title>
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: light;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #10101b;
-      color: #fff;
+      color: #242a24;
+      background: #f6f3ed;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
-      --accent: #c5ff76;
-      --accent-rgb: 197, 255, 118;
+      --paper: #f6f3ed;
+      --ink: #242a24;
+      --muted: #72766e;
+      --line: #dedbd2;
+      --accent: #c95d43;
+      --serif: Georgia, "Times New Roman", serif;
     }
 
     * { box-sizing: border-box; }
-
-    body {
-      min-width: 320px;
-      min-height: 100svh;
-      margin: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 115%, rgba(var(--accent-rgb), .12), transparent 54%),
-        #10101b;
-      transition: background-color .5s ease;
-    }
-
-    .scene {
-      position: relative;
-      display: grid;
-      min-height: 100svh;
-      place-items: center;
-      isolation: isolate;
-      overflow: hidden;
-      padding: 2rem 1.25rem;
-    }
-
-    .scene::before,
-    .scene::after {
+    html { scroll-behavior: smooth; }
+    body { min-width: 320px; margin: 0; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
       position: absolute;
-      z-index: -1;
-      width: min(60vw, 660px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, .055);
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-
-    .scene::before { transform: scale(.72); }
-    .scene::after { transform: scale(1.05); }
-
-    .glow {
-      position: absolute;
-      z-index: -1;
-      top: var(--pointer-y, 50%);
-      left: var(--pointer-x, 50%);
-      width: min(58vw, 620px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(var(--accent-rgb), .2), transparent 68%);
-      transform: translate(-50%, -50%);
-      transition: background .5s ease, opacity .3s ease;
-      opacity: .7;
-      pointer-events: none;
-    }
-
-    .content {
-      width: min(100%, 980px);
-      text-align: center;
-      animation: arrive .9s cubic-bezier(.2, .8, .2, 1) both;
-      transform: translate3d(var(--shift-x, 0), var(--shift-y, 0), 0);
-      transition: transform .18s ease-out;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      margin: 0 0 1.2rem;
-      color: rgba(255, 255, 255, .67);
-      font-size: .73rem;
-      font-weight: 650;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .status-dot {
-      width: .48rem;
-      height: .48rem;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 16px rgba(var(--accent-rgb), .85);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(4rem, 13.2vw, 10.5rem);
-      font-weight: 850;
-      letter-spacing: -.085em;
-      line-height: .84;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--accent);
-      text-shadow: 0 0 55px rgba(var(--accent-rgb), .16);
-      transition: color .5s ease, text-shadow .5s ease;
-    }
-
-    .message {
-      max-width: 32rem;
-      margin: 1.7rem auto 0;
-      color: rgba(255, 255, 255, .65);
-      font-size: clamp(.98rem, 2vw, 1.12rem);
-      line-height: 1.7;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: .8rem;
-      margin-top: 2rem;
-    }
-
-    button {
-      min-height: 3rem;
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: 999px;
-      padding: .8rem 1.25rem;
+      z-index: 5;
+      top: -50px;
+      left: 16px;
+      padding: 10px 14px;
       color: white;
-      background: rgba(255, 255, 255, .06);
-      font: inherit;
-      font-size: .9rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-      -webkit-tap-highlight-color: transparent;
+      background: var(--ink);
     }
+    .skip-link:focus { top: 12px; }
 
-    button:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .12); }
-    button:active { transform: scale(.97); }
-    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
-    .footer {
-      position: absolute;
-      right: 1.5rem;
-      bottom: 1.2rem;
-      left: 1.5rem;
-      color: rgba(255, 255, 255, .36);
+    .topline {
+      padding: 9px 16px;
+      color: #fffaf3;
+      background: #29473a;
       font-size: .72rem;
       letter-spacing: .12em;
       text-align: center;
       text-transform: uppercase;
     }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 25px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--serif);
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -.075em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--accent);
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-style: italic;
+      line-height: 1;
+    }
+    .masthead-note {
+      margin: 0 auto 0 5px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(250px, 30vw);
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 14px;
+      background: rgba(255,255,255,.52);
+    }
+    .search svg { flex: 0 0 auto; color: var(--muted); }
+    .search input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: .82rem;
+    }
+    .search:focus-within { border-color: var(--accent); outline: 2px solid #c95d4326; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(17px, 3.2vw, 40px);
+      min-height: 51px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+      flex: 0 0 auto;
+      color: #555950;
+      font-size: .77rem;
+      font-weight: 650;
+      transition: color .2s ease;
+    }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+    :focus-visible { outline: 3px solid #c95d4380; outline-offset: 3px; }
 
-    @keyframes arrive {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      min-height: 405px;
+      margin-top: 37px;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #e8e4d9;
     }
-    @keyframes pulse {
-      50% { opacity: .48; transform: scale(.75); }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(30px, 6vw, 76px);
     }
-    @media (max-width: 520px) {
-      .scene { padding: 1.5rem 1rem 4rem; }
-      .scene::before, .scene::after { width: 110vw; }
-      .glow { width: 95vw; }
-      h1 { font-size: clamp(3.55rem, 18vw, 6rem); }
-      .eyebrow { font-size: .65rem; }
-      .message { max-width: 21rem; margin-top: 1.35rem; }
-      .actions { gap: .65rem; margin-top: 1.6rem; }
-      button { min-height: 2.85rem; padding: .72rem 1rem; font-size: .84rem; }
-      .footer { bottom: .8rem; font-size: .64rem; }
+    .kicker {
+      margin: 0 0 17px;
+      color: var(--accent);
+      font-size: .69rem;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 540px;
+      margin-bottom: 19px;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5.2vw, 4.65rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+    .hero-copy > p:not(.kicker) {
+      max-width: 410px;
+      margin-bottom: 25px;
+      color: #666b62;
+      font-size: .96rem;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 20px; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      background: transparent;
+      font-size: .82rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .text-link span { color: var(--accent); font-size: 1.15rem; transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 320px;
+      overflow: hidden;
+      place-items: center;
+      background: #d7a982;
+      isolation: isolate;
+    }
+    .hero-art::before {
+      position: absolute;
+      top: 11%;
+      right: 12%;
+      width: clamp(90px, 14vw, 165px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #f3d996;
+      content: "";
+    }
+    .hero-art::after {
+      position: absolute;
+      right: -9%;
+      bottom: -31%;
+      left: -9%;
+      height: 67%;
+      border-radius: 50% 50% 0 0;
+      background: #627969;
+      content: "";
+      transform: rotate(-7deg);
+    }
+    .hero-art .hill {
+      position: absolute;
+      z-index: -1;
+      bottom: -35%;
+      left: -20%;
+      width: 91%;
+      aspect-ratio: 1.6;
+      border-radius: 50%;
+      background: #9c694e;
+      transform: rotate(20deg);
+    }
+    .hero-art .art-caption {
+      z-index: 1;
+      align-self: end;
+      margin-bottom: 34px;
+      color: #fff9ee;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-style: italic;
+      letter-spacing: -.04em;
+      text-shadow: 0 2px 14px #25382b55;
+    }
+    .hero-art .scribble {
+      position: absolute;
+      z-index: 1;
+      top: 23%;
+      left: 14%;
+      color: #fff9ee;
+      font-family: var(--serif);
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-style: italic;
+      line-height: 1;
+      transform: rotate(-12deg);
     }
 
+    .latest { padding-top: 61px; scroll-margin-top: 20px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    .section-heading .kicker { margin-bottom: 7px; }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+    }
+    .date-note { margin: 0 0 5px; color: var(--muted); font-size: .77rem; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 25px;
+      overflow-x: auto;
+      padding: 2px 2px 7px;
+      scrollbar-width: thin;
+    }
+    .filter {
+      flex: 0 0 auto;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      color: #595e56;
+      background: transparent;
+      font-size: .73rem;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .filter:hover, .filter[aria-pressed="true"] {
+      border-color: var(--ink);
+      color: white;
+      background: var(--ink);
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 275px;
+      align-items: start;
+      gap: 44px;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 33px 23px;
+    }
+    .story-card { min-width: 0; }
+    .story-art {
+      position: relative;
+      display: grid;
+      min-height: 185px;
+      overflow: hidden;
+      place-items: center;
+      border-radius: 4px;
+      isolation: isolate;
+    }
+    .story-art::before {
+      position: absolute;
+      top: -28%;
+      right: -8%;
+      width: 58%;
+      aspect-ratio: 1;
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      content: "";
+    }
+    .story-art::after {
+      position: absolute;
+      right: 10%;
+      bottom: -53%;
+      width: 83%;
+      aspect-ratio: 1;
+      border: 1px solid #ffffff6b;
+      border-radius: 50%;
+      content: "";
+    }
+    .story-art .art-word {
+      z-index: 1;
+      color: #fffaf0;
+      font-family: var(--serif);
+      font-size: clamp(2.7rem, 5vw, 4.5rem);
+      font-style: italic;
+      letter-spacing: -.08em;
+      text-shadow: 0 2px 20px #00000018;
+      transition: transform .3s ease;
+    }
+    .story-card:hover .art-word { transform: rotate(-5deg) scale(1.06); }
+    .art-culture { background: linear-gradient(135deg, #ae755e, #dbb58f); }
+    .art-tech { background: linear-gradient(145deg, #4f6571, #a4b9b1); }
+    .art-food { background: linear-gradient(135deg, #d49148, #e6c982); }
+    .art-travel { background: linear-gradient(145deg, #61827d, #b6c4a0); }
+    .art-ideas { background: linear-gradient(135deg, #7a7091, #c0a9bc); }
+    .art-nature { background: linear-gradient(145deg, #597b5c, #b5bd80); }
+    .art-home { background: linear-gradient(135deg, #b56e5b, #e0b69d); }
+    .art-money { background: linear-gradient(145deg, #52766a, #a9bd9b); }
+    .story-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 15px 0 8px;
+      color: var(--muted);
+      font-size: .67rem;
+    }
+    .story-meta .category {
+      color: var(--accent);
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .story-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #a9a69e; }
+    .story-card h3 {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .story-card > p {
+      margin-bottom: 13px;
+      color: #686d65;
+      font-size: .83rem;
+      line-height: 1.6;
+    }
+    .read-button {
+      border: 0;
+      padding: 0;
+      color: #343a32;
+      background: none;
+      font-size: .74rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .read-button:hover { color: var(--accent); }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .sidebar { position: sticky; top: 22px; }
+    .side-block {
+      border-top: 2px solid var(--ink);
+      padding-top: 15px;
+    }
+    .side-block + .side-block { margin-top: 36px; }
+    .side-title {
+      margin-bottom: 19px;
+      font-size: .71rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .trending-list { margin: 0; padding: 0; list-style: none; counter-reset: trend; }
+    .trending-list li {
+      display: grid;
+      grid-template-columns: 31px 1fr;
+      gap: 10px;
+      padding: 0 0 16px;
+      counter-increment: trend;
+    }
+    .trending-list li::before {
+      color: #c7c3b9;
+      content: "0" counter(trend);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+    }
+    .trending-list button {
+      border: 0;
+      padding: 0;
+      background: none;
+      font-family: var(--serif);
+      font-size: .98rem;
+      line-height: 1.25;
+      text-align: left;
+      cursor: pointer;
+    }
+    .trending-list button:hover { color: var(--accent); }
+    .editors-note {
+      border-radius: 4px;
+      padding: 21px;
+      background: #e8e4d9;
+    }
+    .editors-note .side-title { margin-bottom: 10px; }
+    .editors-note p {
+      margin-bottom: 12px;
+      color: #666b62;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      line-height: 1.4;
+    }
+    .editors-note span { color: var(--muted); font-size: .7rem; }
+    .bottom-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 65px;
+      border-top: 1px solid var(--line);
+      padding-block: 30px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+    .bottom-note strong { color: var(--ink); font-family: var(--serif); font-size: 1rem; }
+    .bottom-note a { color: var(--accent); font-weight: 700; }
+
+    dialog {
+      width: min(620px, calc(100% - 30px));
+      max-height: min(80vh, 700px);
+      border: 0;
+      border-radius: 6px;
+      padding: 0;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 20px 90px #171a1680;
+    }
+    dialog::backdrop { background: #20271f99; backdrop-filter: blur(3px); }
+    .dialog-content { padding: clamp(25px, 6vw, 48px); }
+    .dialog-close {
+      float: right;
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .dialog-content h2 {
+      clear: both;
+      margin: 24px 0 16px;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: 1.02;
+    }
+    .dialog-content .dialog-meta { color: var(--muted); font-size: .76rem; }
+    .dialog-content .dialog-body { margin-top: 25px; color: #555b53; font-family: var(--serif); font-size: 1.08rem; line-height: 1.8; }
+    .dialog-content .dialog-body p { margin-bottom: 1.2em; }
+    @media (max-width: 800px) {
+      .hero { min-height: 350px; grid-template-columns: 1fr 1fr; }
+      .content-grid { grid-template-columns: 1fr; gap: 48px; }
+      .sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .side-block + .side-block { margin-top: 0; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 32px, 460px); }
+      .masthead { flex-wrap: wrap; gap: 13px; padding-block: 18px; }
+      .masthead-note { display: none; }
+      .search { width: 100%; order: 2; }
+      .nav { gap: 23px; min-height: 45px; }
+      .hero { grid-template-columns: 1fr; margin-top: 20px; }
+      .hero-copy { padding: 31px 25px; }
+      .hero h1 { font-size: clamp(2.65rem, 12vw, 4rem); }
+      .hero-art { min-height: 225px; }
+      .hero-art .art-caption { margin-bottom: 22px; }
+      .latest { padding-top: 43px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .story-grid { grid-template-columns: 1fr; gap: 28px; }
+      .story-art { min-height: 210px; }
+      .story-art .art-word { font-size: 4rem; }
+      .sidebar { grid-template-columns: 1fr; }
+      .bottom-note { align-items: flex-start; flex-direction: column; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -196,53 +539,324 @@
   </style>
 </head>
 <body>
-  <main class="scene" id="scene">
-    <div class="glow" aria-hidden="true"></div>
-    <section class="content" aria-labelledby="headline">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Something is in the works</p>
-      <h1 id="headline">COMING <span>SOON</span></h1>
-      <p class="message">A little patience. A lot of excitement. Something wonderful is on its way.</p>
-      <div class="actions">
-        <button id="vibe" type="button" aria-label="Change the page colors">Change the vibe</button>
+  <a class="skip-link" href="#main">Skip to stories</a>
+  <div class="topline">A little bit of everything, every day</div>
+  <header class="wrap">
+    <div class="masthead">
+      <a class="brand" href="#" aria-label="The Curious Edit home"><span class="brand-mark" aria-hidden="true">c</span>The Curious Edit</a>
+      <p class="masthead-note">Stories for a curious life.</p>
+      <label class="search" aria-label="Search stories">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Find a story..." autocomplete="off">
+      </label>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#latest" data-filter-link="all">Latest</a>
+      <a href="#latest" data-filter-link="culture">Culture</a>
+      <a href="#latest" data-filter-link="technology">Technology</a>
+      <a href="#latest" data-filter-link="food">Food</a>
+      <a href="#latest" data-filter-link="travel">Travel</a>
+      <a href="#latest" data-filter-link="ideas">Ideas</a>
+      <a href="#latest" data-filter-link="nature">Nature</a>
+    </nav>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">The Sunday kind of feeling</p>
+        <h1 id="hero-title">A slower morning is a small kind of magic.</h1>
+        <p>Good stories for wherever your curiosity takes you: thoughtful ideas, everyday discoveries, and a fresh perspective or two.</p>
+        <div class="hero-actions">
+          <button class="text-link" type="button" data-story="slow-mornings">Read the featured story <span aria-hidden="true">→</span></button>
+          <button class="text-link" type="button" id="random-story">Surprise me <span aria-hidden="true">✦</span></button>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="An illustrated warm sunrise over rolling green hills">
+        <span class="hill" aria-hidden="true"></span>
+        <span class="scribble" aria-hidden="true">take<br>your time</span>
+        <span class="art-caption" aria-hidden="true">room to breathe</span>
       </div>
     </section>
-    <p class="footer">Good things take time</p>
+
+    <section class="latest" id="latest" aria-labelledby="latest-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Fresh from the edit</p>
+          <h2 id="latest-title">A bit of everything</h2>
+        </div>
+        <p class="date-note">Ideas, places &amp; little things worth sharing</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter stories by topic">
+        <button class="filter" type="button" data-category="all" aria-pressed="true">Everything</button>
+        <button class="filter" type="button" data-category="culture" aria-pressed="false">Culture</button>
+        <button class="filter" type="button" data-category="technology" aria-pressed="false">Technology</button>
+        <button class="filter" type="button" data-category="food" aria-pressed="false">Food</button>
+        <button class="filter" type="button" data-category="travel" aria-pressed="false">Travel</button>
+        <button class="filter" type="button" data-category="ideas" aria-pressed="false">Ideas</button>
+        <button class="filter" type="button" data-category="nature" aria-pressed="false">Nature</button>
+        <button class="filter" type="button" data-category="home" aria-pressed="false">Home</button>
+        <button class="filter" type="button" data-category="money" aria-pressed="false">Money</button>
+      </div>
+
+      <div class="content-grid">
+        <div class="story-grid" id="story-grid" aria-live="polite">
+          <article class="story-card" data-category="culture">
+            <div class="story-art art-culture" aria-hidden="true"><span class="art-word">After hours</span></div>
+            <div class="story-meta"><span class="category">Culture</span><span class="dot"></span><span>6 min read</span></div>
+            <h3>Why little local bookstores still feel like a big deal</h3>
+            <p>There is a particular kind of joy in finding the book you didn't know you were looking for.</p>
+            <button class="read-button" type="button" data-story="bookshops">Read story →</button>
+          </article>
+          <article class="story-card" data-category="technology">
+            <div class="story-art art-tech" aria-hidden="true"><span class="art-word">Offline</span></div>
+            <div class="story-meta"><span class="category">Technology</span><span class="dot"></span><span>5 min read</span></div>
+            <h3>A gentler way to make your phone work for you</h3>
+            <p>Small changes to your screen can make a surprising difference to the shape of your day.</p>
+            <button class="read-button" type="button" data-story="gentle-tech">Read story →</button>
+          </article>
+          <article class="story-card" data-category="food">
+            <div class="story-art art-food" aria-hidden="true"><span class="art-word">A pinch</span></div>
+            <div class="story-meta"><span class="category">Food</span><span class="dot"></span><span>4 min read</span></div>
+            <h3>The endlessly useful dinner hiding in your pantry</h3>
+            <p>A few cupboard staples, one good sauce, and dinner becomes less of a daily puzzle.</p>
+            <button class="read-button" type="button" data-story="pantry-dinner">Read story →</button>
+          </article>
+          <article class="story-card" data-category="travel">
+            <div class="story-art art-travel" aria-hidden="true"><span class="art-word">Elsewhere</span></div>
+            <div class="story-meta"><span class="category">Travel</span><span class="dot"></span><span>7 min read</span></div>
+            <h3>Take the scenic route, even when you have nowhere to be</h3>
+            <p>Why the best part of a day out can be the turn you almost didn't take.</p>
+            <button class="read-button" type="button" data-story="scenic-route">Read story →</button>
+          </article>
+          <article class="story-card" data-category="ideas">
+            <div class="story-art art-ideas" aria-hidden="true"><span class="art-word">Curious</span></div>
+            <div class="story-meta"><span class="category">Ideas</span><span class="dot"></span><span>5 min read</span></div>
+            <h3>The underrated art of asking one more question</h3>
+            <p>Curiosity isn't just for big discoveries. It can change an ordinary conversation, too.</p>
+            <button class="read-button" type="button" data-story="one-more-question">Read story →</button>
+          </article>
+          <article class="story-card" data-category="nature">
+            <div class="story-art art-nature" aria-hidden="true"><span class="art-word">Green time</span></div>
+            <div class="story-meta"><span class="category">Nature</span><span class="dot"></span><span>6 min read</span></div>
+            <h3>Meet the tiny garden that starts with a windowsill</h3>
+            <p>Some of the most satisfying growing projects need little more than light and a jar.</p>
+            <button class="read-button" type="button" data-story="windowsill-garden">Read story →</button>
+          </article>
+          <article class="story-card" data-category="home">
+            <div class="story-art art-home" aria-hidden="true"><span class="art-word">Make space</span></div>
+            <div class="story-meta"><span class="category">Home</span><span class="dot"></span><span>4 min read</span></div>
+            <h3>A room reset you can finish before the kettle boils</h3>
+            <p>No makeover needed: a few tiny rituals can make a familiar corner feel new again.</p>
+            <button class="read-button" type="button" data-story="room-reset">Read story →</button>
+          </article>
+          <article class="story-card" data-category="money">
+            <div class="story-art art-money" aria-hidden="true"><span class="art-word">Little by little</span></div>
+            <div class="story-meta"><span class="category">Money</span><span class="dot"></span><span>5 min read</span></div>
+            <h3>A simple weekly check-in for a calmer money mindset</h3>
+            <p>A short, no-judgment look at the week can make the next one feel more manageable.</p>
+            <button class="read-button" type="button" data-story="money-checkin">Read story →</button>
+          </article>
+          <p class="empty-state" id="empty-state" hidden>No stories match that search. Try another word or topic.</p>
+        </div>
+
+        <aside class="sidebar" aria-label="More from The Curious Edit">
+          <section class="side-block">
+            <h2 class="side-title">The most curious</h2>
+            <ol class="trending-list">
+              <li><button type="button" data-story="bookshops">Why little local bookstores still feel like a big deal</button></li>
+              <li><button type="button" data-story="gentle-tech">A gentler way to make your phone work for you</button></li>
+              <li><button type="button" data-story="pantry-dinner">The endlessly useful dinner hiding in your pantry</button></li>
+              <li><button type="button" data-story="scenic-route">Take the scenic route, even when you have nowhere to be</button></li>
+              <li><button type="button" data-story="windowsill-garden">Meet the tiny garden that starts with a windowsill</button></li>
+            </ol>
+          </section>
+          <section class="side-block editors-note">
+            <h2 class="side-title">A note from the editor</h2>
+            <p>“A little curiosity can turn an ordinary day into a story worth keeping.”</p>
+            <span>Keep looking closer.</span>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="bottom-note">
+      <strong>The Curious Edit</strong>
+      <span>Made for curious minds and slow scrolls.</span>
+      <a href="#main">Back to the top ↑</a>
+    </footer>
   </main>
+
+  <dialog id="story-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <button class="dialog-close" type="button" aria-label="Close story">×</button>
+      <p class="kicker" id="dialog-category"></p>
+      <h2 id="dialog-title"></h2>
+      <p class="dialog-meta" id="dialog-meta"></p>
+      <div class="dialog-body" id="dialog-body"></div>
+    </div>
+  </dialog>
+
   <script>
-    const scene = document.querySelector("#scene");
-    const vibeButton = document.querySelector("#vibe");
-    const palettes = [
-      { color: "#c5ff76", rgb: "197, 255, 118" },
-      { color: "#8be9ff", rgb: "139, 233, 255" },
-      { color: "#ff9bd2", rgb: "255, 155, 210" },
-      { color: "#c3a6ff", rgb: "195, 166, 255" }
-    ];
-    let paletteIndex = 0;
+    const stories = {
+      "slow-mornings": {
+        category: "The Sunday kind of feeling",
+        title: "A slower morning is a small kind of magic.",
+        meta: "A little reminder · 3 min read",
+        paragraphs: [
+          "Not every morning needs a plan. Sometimes the best start is opening a window, making something warm to drink, and letting the day arrive at its own pace.",
+          "A slower morning isn't about doing nothing perfectly. It's about making a little room for the things that help you feel present: a familiar song, a few pages of a book, or breakfast without a screen beside it.",
+          "Try one small pause tomorrow. It might be all the reset you need."
+        ]
+      },
+      bookshops: {
+        category: "Culture",
+        title: "Why little local bookstores still feel like a big deal",
+        meta: "6 min read · Culture",
+        paragraphs: [
+          "A good bookshop is part treasure hunt, part neighborhood living room. You go in for one title and leave with a recommendation, a new favorite author, and a reason to take the long way home.",
+          "The shelves tell you something about the people who put them together. Handwritten notes, unexpected pairings, and well-thumbed favorites make browsing feel like a conversation rather than a search result.",
+          "Next time you pass a local shop, step inside without a list. Follow a cover, ask for a recommendation, and see what finds you."
+        ]
+      },
+      "gentle-tech": {
+        category: "Technology",
+        title: "A gentler way to make your phone work for you",
+        meta: "5 min read · Technology",
+        paragraphs: [
+          "Your phone is a tool you can shape. Start by moving the apps you want to use less often off the first screen, and keep the ones that help you feel connected or get things done close at hand.",
+          "Try turning off alerts that don't need an instant answer. A quieter lock screen makes it easier to choose when to check in, instead of letting every buzz choose for you.",
+          "There is no perfect setup. Make one small change, live with it for a week, and keep what makes your day feel a little more like your own."
+        ]
+      },
+      "pantry-dinner": {
+        category: "Food",
+        title: "The endlessly useful dinner hiding in your pantry",
+        meta: "4 min read · Food",
+        paragraphs: [
+          "A satisfying pantry dinner is more of a formula than a recipe: something hearty, something bright, something crunchy, and a sauce to bring it together.",
+          "Try beans or grains with whatever vegetables you have, then add lemon, vinegar, herbs, or a spoonful of something spicy. Toasted seeds or crisp breadcrumbs make a lovely last-minute topping.",
+          "The fun is in making the formula your own. Taste as you go, use what needs using, and let tonight's version be different from the last."
+        ]
+      },
+      "scenic-route": {
+        category: "Travel",
+        title: "Take the scenic route, even when you have nowhere to be",
+        meta: "7 min read · Travel",
+        paragraphs: [
+          "We often plan outings around the destination. But a quiet side street, an unfamiliar footpath, or a stop at a tiny cafe can become the detail we remember best.",
+          "Leave a little unscheduled time on your next day out. Pick a direction that looks interesting, walk at a comfortable pace, and let small discoveries count as the plan.",
+          "You don't need a faraway trip to feel somewhere new. Sometimes a different turn is enough."
+        ]
+      },
+      "one-more-question": {
+        category: "Ideas",
+        title: "The underrated art of asking one more question",
+        meta: "5 min read · Ideas",
+        paragraphs: [
+          "Good conversations rarely come from having the perfect thing to say. More often, they grow from paying attention and asking a thoughtful follow-up.",
+          "A simple “what was that like?” can open a door that “how was your day?” leaves closed. It shows you heard the detail, and gives the other person room to go deeper if they want.",
+          "Curiosity is a small act of generosity. Ask, listen, and let the answer surprise you."
+        ]
+      },
+      "windowsill-garden": {
+        category: "Nature",
+        title: "Meet the tiny garden that starts with a windowsill",
+        meta: "6 min read · Nature",
+        paragraphs: [
+          "A bright windowsill can be a lovely place to start growing. A small pot of herbs or a jar of cuttings brings a bit of green into the everyday without needing a yard.",
+          "Choose a spot with suitable light, use a container with drainage for most plants, and check the soil before watering. A little attention is usually better than a strict schedule.",
+          "Start with one plant you enjoy seeing or using. If it thrives, you can always make room for another."
+        ]
+      },
+      "room-reset": {
+        category: "Home",
+        title: "A room reset you can finish before the kettle boils",
+        meta: "4 min read · Home",
+        paragraphs: [
+          "Pick one small surface: a bedside table, the kitchen counter, or the corner where everything seems to land. Clear it, wipe it down, and put back only what belongs there.",
+          "Add one thing that makes you glad to see the space: a book, a little plant, or a lamp you like. You don't need to reorganize a whole room to make it feel more welcoming.",
+          "A tiny reset is easy to repeat. Keep it gentle, and let good-enough be enough."
+        ]
+      },
+      "money-checkin": {
+        category: "Money",
+        title: "A simple weekly check-in for a calmer money mindset",
+        meta: "5 min read · Everyday",
+        paragraphs: [
+          "Set aside a few quiet minutes to look at the week: what came in, what went out, and anything coming up that you want to plan for. The goal is clarity, not judgment.",
+          "Write down one small next step, such as checking a bill date or setting a reminder. If something feels confusing or important, take time to get advice from a qualified professional.",
+          "A regular check-in can make money feel less like a surprise and more like one manageable part of your week."
+        ]
+      }
+    };
 
-    vibeButton.addEventListener("click", () => {
-      paletteIndex = (paletteIndex + 1) % palettes.length;
-      const palette = palettes[paletteIndex];
-      document.documentElement.style.setProperty("--accent", palette.color);
-      document.documentElement.style.setProperty("--accent-rgb", palette.rgb);
+    const searchInput = document.querySelector("#search");
+    const cards = [...document.querySelectorAll(".story-card")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const emptyState = document.querySelector("#empty-state");
+    const dialog = document.querySelector("#story-dialog");
+    let activeCategory = "all";
+
+    function updateStories() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+        const matchesQuery = card.textContent.toLowerCase().includes(query);
+        const visible = matchesCategory && matchesQuery;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      emptyState.hidden = visibleCount > 0;
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      filters.forEach((filter) => {
+        filter.setAttribute("aria-pressed", String(filter.dataset.category === category));
+      });
+      updateStories();
+    }
+
+    function openStory(id) {
+      const story = stories[id];
+      if (!story) return;
+      document.querySelector("#dialog-category").textContent = story.category;
+      document.querySelector("#dialog-title").textContent = story.title;
+      document.querySelector("#dialog-meta").textContent = story.meta;
+      const body = document.querySelector("#dialog-body");
+      body.replaceChildren(...story.paragraphs.map((paragraph) => {
+        const element = document.createElement("p");
+        element.textContent = paragraph;
+        return element;
+      }));
+      dialog.showModal();
+    }
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => setCategory(filter.dataset.category));
     });
-
-    scene.addEventListener("pointermove", (event) => {
-      const bounds = scene.getBoundingClientRect();
-      const x = event.clientX - bounds.left;
-      const y = event.clientY - bounds.top;
-      const xOffset = x / bounds.width - .5;
-      const yOffset = y / bounds.height - .5;
-      scene.style.setProperty("--pointer-x", `${x}px`);
-      scene.style.setProperty("--pointer-y", `${y}px`);
-      scene.style.setProperty("--shift-x", `${xOffset * 8}px`);
-      scene.style.setProperty("--shift-y", `${yOffset * 8}px`);
+    document.querySelectorAll("[data-filter-link]").forEach((link) => {
+      link.addEventListener("click", () => setCategory(link.dataset.filterLink));
     });
-
-    scene.addEventListener("pointerleave", () => {
-      scene.style.removeProperty("--pointer-x");
-      scene.style.removeProperty("--pointer-y");
-      scene.style.removeProperty("--shift-x");
-      scene.style.removeProperty("--shift-y");
+    searchInput.addEventListener("input", updateStories);
+    document.querySelectorAll("[data-story]").forEach((button) => {
+      button.addEventListener("click", () => openStory(button.dataset.story));
+    });
+    document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelector("#random-story").addEventListener("click", () => {
+      const visibleCards = cards.filter((card) => !card.hidden);
+      if (visibleCards.length === 0) {
+        searchInput.value = "";
+        setCategory("all");
+      }
+      const availableCards = cards.filter((card) => !card.hidden);
+      const randomCard = availableCards[Math.floor(Math.random() * availableCards.length)];
+      if (randomCard) openStory(randomCard.querySelector("[data-story]").dataset.story);
     });
   </script>
 </body>
