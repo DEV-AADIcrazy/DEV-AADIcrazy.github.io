@@ -254,6 +254,8 @@
     }
 
     .latest { padding-top: 61px; scroll-margin-top: 20px; }
+    .racing { padding-top: 61px; scroll-margin-top: 20px; }
+    .racing iframe { display: block; background: #e8e4d9; }
     .section-heading {
       display: flex;
       align-items: end;
@@ -558,6 +560,7 @@
       <a href="#latest" data-filter-link="travel">Travel</a>
       <a href="#latest" data-filter-link="ideas">Ideas</a>
       <a href="#latest" data-filter-link="nature">Nature</a>
+      <a href="#racing">Racing</a>
     </nav>
   </header>
 
@@ -570,6 +573,7 @@
         <div class="hero-actions">
           <button class="text-link" type="button" data-story="slow-mornings">Read the featured story <span aria-hidden="true">→</span></button>
           <button class="text-link" type="button" id="random-story">Surprise me <span aria-hidden="true">✦</span></button>
+          <a class="text-link" href="#racing">Play APEX GT <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="hero-art" role="img" aria-label="An illustrated warm sunrise over rolling green hills">
@@ -577,6 +581,23 @@
         <span class="scribble" aria-hidden="true">take<br>your time</span>
         <span class="art-caption" aria-hidden="true">room to breathe</span>
       </div>
+    </section>
+
+    <section class="racing" id="racing" aria-labelledby="racing-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">Take the wheel</p>
+          <h2 id="racing-title">APEX GT Online Racing</h2>
+        </div>
+        <p class="date-note">Race right here on the site</p>
+      </div>
+      <iframe
+        src="https://apex-gt-racing.onrender.com"
+        title="APEX GT Online Racing"
+        style="width:100%; height:680px; border:0; border-radius:12px;"
+        allow="fullscreen; autoplay; gamepad; clipboard-write"
+        allowfullscreen>
+      </iframe>
     </section>
 
     <section class="latest" id="latest" aria-labelledby="latest-title">
